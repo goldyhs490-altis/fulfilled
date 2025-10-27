@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Glowing Emoji Rain Card</title>
+    <style>
+        /* --- General Setup --- */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Playfair Display', Georgia, serif; 
+            background-color: #0d0d1e; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card-container {
+            position: relative;
+            width: 900px;
+            height: 500px;
+            /* Image file path */
+            background-image: url('5231595.jpg'); 
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9); 
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in; 
+        }
+
+        .card-container.active {
+            opacity: 1;
+        }
+        
+        /* --- CARD BORDER GLOW ENHANCEMENT --- */
+        .card-container::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 3px solid transparent;
+            border-radius: 25px;
+            box-shadow: 0 0 15px #ff69b4, 0 0 25px #ff69b4;
+            animation: borderPulse 8s infinite alternate;
+            z-index: -1;
+        }
+        
+        @keyframes borderPulse {
+            0% { box-shadow: 0 0 10px rgba(255, 105, 180, 0.6); }
+            100% { box-shadow: 0 0 25px rgba(255, 105, 180, 1), 0 0 50px rgba(255, 105, 180, 0.4); }
+        }
+
+        /* --- Start Heart and Overlay --- */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            color: white;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        #start-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #heart-button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: pulse-initial 2s infinite ease-in-out; 
+        }
+
+        .heart-icon {
+            font-size: 80px;
+            color: #ff69b4; 
+            margin-bottom: 10px;
+            transition: color 0.3s, text-shadow 0.3s, transform 0.1s;
+        }
+        
+        #heart-button-container.glowing .heart-icon {
+            color: #ffc0cb; 
+            text-shadow: 
+                0 0 10px #ff69b4, 
+                0 0 20px #ff69b4, 
+                0 0 30px #ffc0cb; 
+            animation: glow-click 0.5s forwards;
+        }
+
+        .click-text {
+            font-size: 1.2em;
+            color: white;
+            letter-spacing: 3px; 
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes pulse-initial {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow-click {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.9; }
+            100% { transform: scale(1.1); opacity: 0; visibility: hidden; }
+        }
+
+        /* --- SPARKLE EFFECT ENHANCEMENT --- */
+        .sparkle-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, #ffffff, rgba(255, 255, 255, 0)),
+                radial-gradient(3px 3px at 70% 80%, #ffffff, rgba(255, 255, 255, 0)),
+                radial-gradient(2px 2px at 90% 10%, #fff, rgba(255, 255, 255, 0)),
+                radial-gradient(3px 3px at 40% 60%, #fff, rgba(255, 255, 255, 0));
+            background-size: 4000px 4000px;
+            animation: sparkleMove 180s linear infinite;
+        }
+
+        @keyframes sparkleMove {
+            from { background-position: 0 0; }
+            to { background-position: 4000px 4000px; }
+        }
+        
+        /* --- Other Card Effects (Cloud, Fireflies, Couple Glow) --- */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .cloud-effect {
+            background: linear-gradient(to bottom, rgba(255, 105, 180, 0.2) 0%, rgba(255, 105, 180, 0) 50%);
+            animation: cloudMove 20s infinite alternate;
+        }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(20px); }
+        }
+
+        .fireflies-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .firefly {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ffda00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px rgba(255, 218, 0, 0.7);
+            animation: moveFirefly 10s infinite ease-in-out alternate, glowFirefly 2s infinite alternate;
+            opacity: 0;
+        }
+
+        @keyframes moveFirefly {
+            0% { transform: translate(0, 0); opacity: 0; }
+            20% { opacity: 1; }
+            40% { transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px)); }
+            60% { opacity: 1; }
+            80% { transform: translate(calc(var(--x2) * 1px), calc(var(--y2) * 1px)); }
+            100% { opacity: 0; }
+        }
+
+        @keyframes glowFirefly {
+            0% { box-shadow: 0 0 10px 5px rgba(255, 218, 0, 0.7); }
+            50% { box-shadow: 0 0 15px 8px rgba(255, 218, 0, 1); }
+            100% { box-shadow: 0 0 10px 5px rgba(255, 218, 0, 0.7); }
+        }
+
+        .couple-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 192, 203, 0.4) 0%, rgba(255, 192, 203, 0) 70%); 
+            mix-blend-mode: screen; 
+            animation: pulseGlow 5s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        /* --- Text Animation --- */
+        .love-letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2.1em; 
+            text-align: center;
+            letter-spacing: 1px; 
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 1.0); 
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            padding: 20px 30px;
+            background: rgba(0, 0, 0, 0.5); 
+            border-radius: 12px;
+            max-width: 80%;
+        }
+
+        .love-letter.active {
+            opacity: 1;
+        }
+
+        /* --- Emoji Rain Styles with GLOW --- */
+        .emoji-rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 99;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear forwards;
+            opacity: 0.9;
+            will-change: transform, opacity;
+            
+            /* GLOW EFFECT */
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.8),
+                0 0 10px rgba(255, 105, 180, 0.6);
+        }
+
+        @keyframes fall {
+            0% { transform: translate(0, -10vh) rotate(0deg); opacity: 0.9; }
+            100% { transform: translate(0, 100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" loop>
+        <source src="song.mp3" type="audio/mp3">
+        <source src="Shayad%20-%20Love%20Aaj%20Kal%20%20Kartik%20%20Sara%20%20Arushi%20%20Pritam%20%20Arijit%20Singh%20-%20Sony%20Music%20India.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="start-overlay">
+        <h1>Our Special Moment</h1>
+        <div id="heart-button-container">
+            <span class="heart-icon">❤️</span>
+            <span class="click-text">CLICK HERE</span>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.7;">(Click the heart to begin)</p>
+    </div>
+    
+    <div id="emoji-rain" class="emoji-rain-container"></div>
+
+    <div class="card-container" id="love-card">
+        <div class="overlay sparkle-overlay"></div>
+        <div class="overlay cloud-effect"></div>
+        <div class="couple-glow"></div>
+        <div class="fireflies-container"></div>
+        <div id="loveLetterText" class="love-letter"></div>
+    </div>
+
+    <script>
+        const loveLetterLines = [
+            "My Love,",
+            "meri pyaari bhagyashri ji.",
+            "kaise btaau ki tum kitni special ho mere liye.",
+            "tumhara cutu ji tumhe paakar itna khush hai.",
+            "ki abhi or kuch chahiye hi nahi.",
+            "tum mujhe meri manzil ki tarah mili ho.",
+            "kyuki.",
+            "tumhare paas aakar rukne ka man karta hai.",
+            "jaisa sab pura ho gaya ho.",
+            "jo chaha vo mil gaya ho.",
+            "tum mil gayi ho my love,",
+            "~ I LOVE YOU JAAN ~" // Final line
+        ];
+
+        const ROMANTIC_EMOJIS = ['❤️', '🌸', '✨', '💖', '🌹', '💕', '⭐'];
+
+        // --- my love ---
+        const TEXT_START_DELAY_MS = 15000; // 15 seconds after song starts
+        const LINE_DISPLAY_INTERVAL_MS = 5000; // 5 seconds gap between lines
+        const FADE_TIME_MS = 1500; 
+        const TOTAL_LINES = loveLetterLines.length;
+
+        let currentLineIndex = 0;
+        let intervalId; 
+
+        const loveLetterTextElement = document.getElementById('loveLetterText');
+        const audio = document.getElementById('background-music');
+        const heartButtonContainer = document.getElementById('heart-button-container');
+        const startOverlay = document.getElementById('start-overlay');
+        const loveCard = document.getElementById('love-card');
+        const emojiRainContainer = document.getElementById('emoji-rain');
+
+        function showNextLine() {
+            // 1. Fade out current line
+            loveLetterTextElement.classList.remove('active');
+            
+            // 2. Wait for fade-out, then proceed
+            setTimeout(() => {
+                // If all lines are shown:
+                if (currentLineIndex >= TOTAL_LINES) {
+                    clearInterval(intervalId); // Stop the text animation
+                    startEmojiRain(); // Start the final effect
+                    return;
+                }
+
+                // 3. Show the next line
+                loveLetterTextElement.textContent = loveLetterLines[currentLineIndex];
+                loveLetterTextElement.classList.add('active');
+                currentLineIndex++;
+
+            }, FADE_TIME_MS);
+        }
+        
+        function createEmoji() {
+            const emoji = document.createElement('span');
+            emoji.classList.add('emoji');
+            
+            const randomEmoji = ROMANTIC_EMOJIS[Math.floor(Math.random() * ROMANTIC_EMOJIS.length)];
+            emoji.textContent = randomEmoji;
+            
+            emoji.style.left = `${Math.random() * 100}vw`;
+            emoji.style.animationDuration = `${Math.random() * 5 + 5}s`; 
+            emoji.style.animationDelay = `${Math.random() * 2}s`;
+            
+            emojiRainContainer.appendChild(emoji);
+
+            // Clean up old emojis
+            setTimeout(() => {
+                emoji.remove();
+            }, 11000); 
+        }
+
+        function startEmojiRain() {
+            let emojiCount = 0;
+            // Create a rapid burst of emojis
+            const emojiInterval = setInterval(() => {
+                createEmoji();
+                emojiCount++;
+                if (emojiCount >= 50) { // Limit to 50 emojis for a good burst
+                    clearInterval(emojiInterval);
+                }
+            }, 100);
+        }
+
+        // Initialize fireflies
+        const firefliesContainer = document.querySelector('.fireflies-container');
+        function createFirefly() {
+            const firefly = document.createElement('div');
+            firefly.classList.add('firefly');
+            const x = Math.random() * 100 - 50; 
+            const y = Math.random() * 50 - 25; 
+            const x2 = Math.random() * 100 - 50;
+            const y2 = Math.random() * 50 - 25;
+            firefly.style.left = `${Math.random() * 100}%`;
+            firefly.style.bottom = `${Math.random() * 30 + 5}%`;
+            firefly.style.animationDelay = `${Math.random() * 10}s`;
+            firefly.style.setProperty('--x', x);
+            firefly.style.setProperty('--y', y);
+            firefly.style.setProperty('--x2', x2);
+            firefly.style.setProperty('--y2', y2);
+            firefliesContainer.appendChild(firefly);
+        }
+
+        for (let i = 0; i < 20; i++) {
+            createFirefly();
+        }
+
+        // Function to Start Card and Music
+        function startLoveCard() {
+            // Trigger heart animation
+            heartButtonContainer.classList.add('glowing');
+
+            // 1. Play the music immediately
+            audio.play().catch(error => {
+                console.log("Audio play failed. Check file name and browser settings.");
+            });
+
+            // 2. Hide overlay and show card
+            setTimeout(() => {
+                startOverlay.classList.add('hidden');
+                loveCard.classList.add('active');
+            }, 500); 
+
+            // 3. Start the text animation after the delay (15.5 seconds total delay)
+            setTimeout(() => {
+                showNextLine(); 
+                intervalId = setInterval(showNextLine, LINE_DISPLAY_INTERVAL_MS); 
+            }, TEXT_START_DELAY_MS + 500);
+        }
+
+        // Add event listener to the heart container
+        heartButtonContainer.addEventListener('click', startLoveCard);
+
+    </script>
+
+</body>
+</html>
